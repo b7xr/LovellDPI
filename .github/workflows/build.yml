@@ -1,0 +1,20 @@
+name: build
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  mingw:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: MinGW-w64
+        run: sudo apt-get update && sudo apt-get install -y mingw-w64
+      - name: Derle ve çevrimdışı testleri çalıştır
+        run: ./mingw-build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LovellDPI-mingw
+          path: |
+            build/LovellDPI.exe
+            build/LovellEngine.exe
+            build/WinDivert.dll
+            build/WinDivert64.sys
+            build/*.txt

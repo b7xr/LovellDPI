@@ -1,0 +1,88 @@
+﻿LovellDPI 2.7.0   •   Windows x64
+
+Kısayollar
+
+Ctrl+1 Genel bakış, Ctrl+2 Uygulamalar, Ctrl+3 Bağlantılarım, Ctrl+4 Profiller, Ctrl+5 Bağlantı testi. Ctrl+K web adresi kutusuna gider. Ctrl+F en hızlı profili bulur. Ctrl+T bağlantı testini başlatır, Ctrl+P ping ölçer, Ctrl+E hizmeti açar veya kapatır. Enter ile siteyi ekle. Bağlantı testinden sonra Sorunlar ile yalnızca başarısız hedefleri gör.
+
+İlk kullanım
+
+1. Temiz bilgisayarda LovellDPI-2.7.0-x64.msi paketini aç. Yönetici izniyle kurulumu bitir.
+2. Masaüstünden veya Başlat menüsünden LovellDPI uygulamasını aç.
+3. Uygulamalar ekranında Discord ve Roblox seçilidir. İstemediğin grubu kapat.
+4. İlk açılışta panel Windows onayı ister ve profilleri kendiliğinden tek tek dener. discord.com her denemede kusursuz açılan profiller arasından en düşük ms değerini veren seçilir ve hizmet açık kalır. Bu yaklaşık bir dakika sürer. İptal edersen bir daha sorulmaz; istediğin zaman En hızlıyı bul ile tekrarlayabilirsin.
+   Hizmet kapalıysa Genel bakışta güç düğmesine bas.
+5. Bağlantı testi bölümünde Testi başlat düğmesine bas. Discord ve Roblox'un ayrı uygulamalarını kendi resmî kaynaklarından kurabilirsin.
+6. En düşük gecikme için Profiller ekranında En hızlıyı bul düğmesine bas (Ctrl+F). Uygun profil kendiliğinden seçilir.
+7. Her açılışta çalışmasını istiyorsan Windows ile başlat seçeneğini aç.
+
+Güç düğmesi açık hizmeti durdurur ve otomatik başlatmayı kapatır. Yeniden açtığında Windows ile başlat seçeneğini istersen ayrıca aç. Panelin X düğmesi yalnızca paneli kapatır. Tepsi tercihini açarsan X ile gizlenen arayüzü simgeye tıklayarak geri getirebilirsin. Sağ tık menüsündeki Panelden çık seçeneği panelin belleğini serbest bırakır. Hizmet açık kalır.
+
+Kapsam
+
+Discord uygulaması, PTB, Canary, web, API, medya ve güncelleme adresleri ile Roblox sitesi ve başlatıcısının alan adları ayrı gruplardır. Aynı alan adlarına giden tarayıcı istekleri de kapsanır. Özel bir EXE veya site kuralı varsa iki grubu da kapatabilirsin. İki grubu da durdurmak için güç düğmesini kullan.
+
+LovellDPI yerleşik motoru, alan adı okunabilen ilk TCP 443 TLS bağlantıları ile tercihe göre seçili standart DNS sorgularında çalışır. UDP oyun ve ses paketleri ile QUIC akışlarına müdahale etmez. Güvenli DNS, ECH, farklı bağlantı yolları veya ağdaki filtreler nedeniyle bazı istekler bu kapsamın dışında kalabilir. Hiçbir profil sıfır kayıp ya da kesintisiz erişim garantisi vermez.
+
+Ek alanları her satıra bir adres gelecek şekilde yaz. Örnek olarak example.org kullanabilirsin. Tam HTTP veya HTTPS adresi de yazabilirsin. Yalnızca alan adı kullanılır. IP ve joker karakter desteklenmez. Yeni adres kaydedildiğinde panel aynı ekranda yeniden açılır. Çalışan ağ hizmeti yeni kuralı uygulamak için yeniden başlar. Kapalı hizmet kapalı kalır. Uluslararası adresleri ASCII biçiminde kullan. En fazla 16 alan adı ve ayırıcılarla toplam 1.024 karakter kaydedebilirsin. Temizle düzenleme kutusunu boşaltır. Değişikliği uygulamak için Listeyi kaydet düğmesine bas. Ek liste seçili gruplardan bağımsızdır ve alt alan adlarını da kapsar. Ek alanlar hizmetin Windows yapılandırmasında görünür.
+
+Profiller ve DNS
+
+• Sekiz bağlantı profili vardır. Dengeli, önceki yerel profili kullanır. SplitWire, Sıra numarası, Sağlama toplamı ve Birleşik seçimleri SplitWire-Turkey projesindeki GoodbyeDPI ayarlarından uyarlanmıştır. DNS ayrı seçilir.
+• Kısa TTL sahte paketi daha erken düşürür (TTL 4). Türk Telekom ve kablo internet gibi DPI cihazı yakın olan ağlarda önce bunu dene.
+• SNI bölme, TLS isteğini tam sunucu adının başından ikiye ayırır ve TTL 3 ile sahte paket gönderir. Diğer profiller bağlantıyı kurup sayfayı açamıyorsa dene.
+• Tarayıcı taklidi, GoodbyeDPI ana dalındaki Firefox 130 TLS ClientHello üretecini kullanır. Sahte paket gerçek bir tarayıcı isteği gibi görünür ve iki kez gönderilir. Diğerleri yetmediğinde en güçlü seçenektir.
+• Profiller ekranında Discord + PTB, Discord veya PTB seçeneklerinden birini seç. Bu seçenek yalnızca aramayı etkiler ve panel açılınca iki kanala döner. En hızlıyı bul mevcut profilden başlayarak tüm profilleri sırayla dener. discord.com (giriş sayfası ve API) üç denemenin üçünde de açılan profiller kusursuz sayılır ve her zaman önce gelir. Bunların arasından en düşük ortalama ms değerini veren profil açık kalır. Kusursuz profil yoksa testi geçenlerin en hızlısı seçilir. Panel ilerlemeyi ve sonuçtaki ortalama ms değerini gösterir. Aynı işlem tepsi simgesinin sağ tık menüsünden de başlatılabilir. Arama sırasında 429 veya 5xx yanıtı gelirse ve o ana kadar çalışan bir profil bulunduysa, en hızlısı seçilir. Her gerekli hedef en fazla üç denemede iki başarı vermelidir. 429 ve 5xx yanıtlarında arama durur ve önceki ayara dönülür. Medya ve Roblox Creator yalnızca tanı amaçlı ölçülür. Seçili uygulamaların giriş, güncelleme, API ve başlatıcı denetimleri uygunsa ilk başarılı profil çalışır durumda kalır. Tümü başarısızsa önceki profil, çalışma durumu ve otomatik başlatma ayarı geri yüklenir. Ek alanlar otomatik denenmez. İptal et seçeneği devam eden ağ denetimi bittikten sonra eski ayarları geri yükler.
+• Ev, İş ve Mobil yuvaları uygulamaları, yöntemi, DNS tercihini ve ek listeyi kaydeder. Hizmetin çalışma ve başlangıç durumlarını değiştirmez.
+• Windows seçeneği hizmetin DNS yönlendirmesini kapatır. Yandex varsayılan tercihtir. Quad9 ek bir seçenektir. Standart UDP DNS sorguları seçili çözümleyiciye şifresiz gönderilebilir. Bu seçim bilgisayarın veya modemin DNS ve MTU ayarlarını değiştirmez. Tarayıcıda güvenli DNS etkinse tarayıcı kendi çözümleyicisini kullanabilir.
+• Profil veya alan listesi değiştiğinde açık hizmet yeniden başlar. Bu sırada kısa bir kesinti olabilir.
+
+
+Uygulamalar ve siteler
+
+Uygulamalar veya Bağlantılarım ekranında Uygulama ekle düğmesiyle yerel sabit diskteki EXE dosyasını seç. EXE veya .lnk kısayolunu pencereye de bırakabilirsin. Kısayolun hedefi kaydedilir. Başlatıcı başka bir süreç çalıştırıyorsa ilgili EXE dosyasını ayrıca seç. Eklenenler düğmesi kayıtlı uygulamaları açar. Yerel simge okunamazsa genel uygulama simgesi görünür. En fazla beş uygulama ekleyebilirsin. Seçilen EXE'nin TCP 443 üzerindeki TLS bağlantıları işlem sahibiyle eşleştirilir ve seçili profil uygulanır. Uygulama birden fazla EXE kullanıyorsa bağlantıyı açan yardımcı EXE'leri de ekle. Değişiklikten sonra uygulamayı kapatıp açmak yeni bağlantıların kullanılmasını sağlar.
+
+Discord ve Roblox gruplarını Uygulamalar ekranından açıp kapatabilirsin. Kendi uygulamalarını kullanmak için iki grubu da kapatabilirsin. En az bir uygulama, site veya yerleşik grup seçili kalmalıdır. Uygulamayı listeden kaldırınca o EXE için kapsam sona erer.
+
+Site eklemek için alan adı veya tam web adresini yazıp Site ekle düğmesine bas. Alan adları için HTTPS kullanılır. Alan adı ve alt alanları bağlantı profiline eklenir. Bu kural aynı alan adına giden tüm uygulamalar ve tarayıcılar için geçerlidir. Oturum bilgisi içeren adresler kabul edilmez. Siteyi kaldırınca otomatik eklenmiş ve başka bir kayıtta kullanılmayan alan adı profilden çıkarılır.
+
+Uygulama eşleştirmesi okunabilir TLS sunucu adı olan TCP 443 bağlantılarına uygulanır. UDP, oyun ve ses trafiği kapsam dışındadır. Windows DNS çözümlemesi ortak bir hizmet üzerinden yapılabildiği için uygulama seçimi DNS sorgularını uygulamaya göre yönlendirmez. DNS yönlendirmesi seçili alan adları için geçerlidir.
+
+Otomatik profil araması Discord ve Roblox gruplarının erişimini ölçer. Yalnızca özel uygulamalar veya siteler seçiliyse profili elle seç.
+
+Ölçüm ve sorun giderme
+
+Bağlantı testi oturum açmadan Roblox Creator dahil on hedefe istek gönderir. Sitelerden ve API'lerden HTTP 200, Discord canlı bağlantısından WebSocket 101 yanıtı beklenir. Test her iki grubu da yoklar. Süre sütunu HTTPS veya WebSocket yanıt süresidir. Discord PTB açılmazsa önce PTB ve PTB güncellemesi satırlarını kontrol et. Bir zaman aşımı varsa testi tekrarla. Kalıcı hata görüyorsan Otomatik bul seçeneğini deneyebilirsin.
+
+Ping ve paket kaybı bölümünde Discord, Roblox, 1.1.1.1 veya Ağ geçidi hedefini seç. Ağ geçidi, Windows’un 1.1.1.1 için seçtiği ilk IPv4 yönlendiriciyi ölçer. Yönlendiriciye bağlı bir bilgisayarda bu ölçüm üst ağdaki Wi-Fi bağlantısını kapsamayabilir. Kırmızı sütun zamanında yanıt gelmeyen isteği gösterir. İlk beş denemede hiç yanıt yoksa ICMP engellenmiş de olabilir. Sonuçlar o anki 25 ICMP yoklaması ile sınırlıdır. Yandaki Ethernet veya Wi-Fi değeri bilgisayarın bağlantı hızıdır. İnternet hız testi değildir.
+
+Hizmetler ve SplitWire-Turkey
+
+Yerleşik hizmet yalnızca LovellDPI motorudur. İsteğe bağlı Zapret, Zapret 2, ByeDPI, ProxiFyre, WireSock ve TUN pakete dahil değildir. Hizmetler ekranı, uyumlu kurulu hizmetleri ve standart SplitWire TUN görevini algılar. Sürümleri gör düğmesi yayımlayıcının sayfasını açar. Standart kurulum bulunduğunda aynı düğme SplitWire uygulamasını açar. İsteğe bağlı araçların kurulumunu, hesap ve tünel ayarlarını kendi uygulamalarında yönet.
+
+Başka bir motoru başlatmadan önce LovellDPI hizmetini ve otomatik başlatmayı kapat. GoodbyeDPI ve Discord ve Roblox Anahtarı hizmetlerini durdurursan Windows ile otomatik başlatmaları da kapatılır. Diğer isteğe bağlı hizmetlerin başlangıç ayarı korunur. Farklı adlar veya dizinlerle kurulmuş araçlar algılanmayabilir. Aynı anda çakışan hizmetleri kullanma. LovellDPI uygulama klasörlerine DLL yerleştirmez, güvenlik ayarlarını veya oyun dosyalarını değiştirmez.
+
+Gizlilik ve bakım
+
+İşlem geçmişi yalnızca açık panel oturumunda tutulur. Raporu kopyala, sonuçları yerel panoya gönderir. Panel hesap parolası, oturum çerezi veya modem bilgisi istemez. Tercihler ve kayıtlı profiller HKCU\Software\LovellDPI\Panel altındadır. Ayarlar ekranından sıfırlanabilirler.
+
+Dosyaları doğrula motoru, listeleri ve WinDivert dosyalarını karşılaştırır. Profili sıfırla hizmetin yapılandırmasını başlangıç değerlerine geri döndürür. Bozuk dosya varsa kurulum paketinden Onar seçeneğini kullan. Kaldırmak için Windows Ayarlar > Uygulamalar bölümünde LovellDPI'yi seç. Kaldırma öncesi kullanıcı tercihlerini de silmek istersen Panel tercihlerini sıfırla seçeneğini kullan. Üçüncü taraf araçları ayrı yönetilir.
+
+Uyumluluk modu
+
+Daha önce yerel olarak hazırlanmış DiscordAnahtari hizmetiyle kullanılan bilgisayarda ayrı LovellDPI.exe eski kurulumu tanıyabilir. Bu modda Discord grubu sabittir. Roblox'u ekleyebilir veya çıkarabilirsin. Özel uygulama kapsamı, yeni ek alan listesi ve Quad9 yalnızca güncel MSI'ın hizmetiyle kullanılabilir. Farklı bir GoodbyeDPI yapılandırması otomatik değiştirilmez.
+
+Lisanslar ve kaynaklar
+
+GoodbyeDPI 0.2.3rc3, WinDivert, getline, uthash ve SplitWire-Turkey lisansları Lisanslar klasöründedir.
+https://github.com/ValdikSS/GoodbyeDPI
+https://github.com/basil00/WinDivert
+https://github.com/cagritaskn/SplitWire-Turkey
+
+LovellDPI bağımsız bir projedir. Discord, Roblox veya SplitWire-Turkey tarafından yayımlanmamıştır.
+
+
+
+
+
+
+

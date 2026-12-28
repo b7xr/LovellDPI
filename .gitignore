@@ -1,0 +1,15 @@
+# Derleme çıktıları (motor.cmd, build.cmd, mingw-build.sh, Paketle.ps1)
+build/
+out/
+*.obj
+*.res
+*.pdb
+*.map
+*.exe
+*.msi
+*.wixpdb
+view*.png
+dist/
+
+*.log
+assets/panel.ico

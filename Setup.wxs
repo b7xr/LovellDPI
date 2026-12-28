@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <Package Name="LovellDPI" Language="1055" Codepage="1254"
+           Manufacturer="LovellDPI" Version="2.7.0"
+           InstallerVersion="500" Scope="perMachine" Compressed="yes"
+           ProductCode="AAE17FFE-293C-4BE8-BD3F-2AB33EA33A61"
+           UpgradeCode="C8C2D342-C1BD-4865-8B4A-EAB6BDC73F57">
+    <SummaryInformation Description="LovellDPI 2.7.0 (x64)"
+      Comments="Windows 10 ve 11 için çevrimdışı kurulum" Codepage="1254"/>
+    <MajorUpgrade Schedule="afterInstallInitialize"
+      DowngradeErrorMessage="Daha yeni bir sürüm kurulu. Bu paketle eski sürüme dönülemez."/>
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high"/>
+    <Icon Id="PanelIcon.ico" SourceFile="assets\LovellDPI.ico"/>
+    <Property Id="ARPPRODUCTICON" Value="PanelIcon.ico"/>
+    <Property Id="WIXUI_EXITDIALOGOPTIONALTEXT" Value="Masaüstünden LovellDPI uygulamasını aç ve güç düğmesine bas. İstersen Windows ile başlatmayı da açabilirsin."/>
+    <Property Id="OSBUILDNUMBER">
+      <RegistrySearch Id="GetOSBuild" Root="HKLM" Key="SOFTWARE\Microsoft\Windows NT\CurrentVersion"
+        Name="CurrentBuildNumber" Type="raw" Bitness="always64"/>
+    </Property>
+    <Launch Condition="Installed OR (VersionNT64 AND NOT Arm64 AND OSBUILDNUMBER &gt;= 14393)"
+       Message="Bu paket Windows 10 (1607 veya üzeri) ve Windows 11 için x64 işlemci gerektirir."/>
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="LovellDPI">
+        <Component Id="Panel" Guid="E5EA6593-8C4A-4987-978E-EB7147EAE5F8" Bitness="always64">
+          <File Id="PanelFile" Source="build\LovellDPI.exe" KeyPath="yes">
+            <Shortcut Id="StartLink" Name="LovellDPI" Directory="ProgramMenuFolder"
+                      Advertise="yes" WorkingDirectory="INSTALLFOLDER" Icon="PanelIcon.ico" IconIndex="0"/>
+            <Shortcut Id="DesktopLink" Name="LovellDPI" Directory="DesktopFolder"
+                      Advertise="yes" WorkingDirectory="INSTALLFOLDER" Icon="PanelIcon.ico" IconIndex="0"/>
+          </File>
+        </Component>
+        <Component Id="Service" Guid="3A1EC226-96E3-4667-A682-C9726B3318D4" Bitness="always64">
+          <File Id="Motor" Source="build\LovellEngine.exe" KeyPath="yes"/>
+          <ServiceInstall Id="InstallAccessSvc" Name="LovellDPI"
+            DisplayName="LovellDPI" Description="Discord ve Roblox alan adları için bağlantı hizmeti. Ayarlar masaüstündeki panelden değiştirilebilir."
+            Type="ownProcess" Start="demand" ErrorControl="normal" Vital="yes"
+            Arguments="-5 --set-ttl 7 --blacklist &quot;[INSTALLFOLDER]discord-roblox.txt&quot; --dns-addr 77.88.8.8 --dns-port 1253 --dnsv6-addr 2a02:6b8::feed:0ff --dnsv6-port 1253"/>
+          <ServiceControl Id="ManageAccessSvc" Name="LovellDPI" Stop="both" Remove="uninstall" Wait="yes"/>
+        </Component>
+        <Component Id="DriverLibrary" Guid="31CC93C0-1049-44AA-892F-626D4877369D" Bitness="always64">
+          <File Id="DivertLibrary" Source="vendor\WinDivert.dll" KeyPath="yes"/>
+        </Component>
+        <Component Id="DriverImage" Guid="7068DEAB-C54F-4175-AE9B-B6336B3145E6" Bitness="always64">
+          <File Id="DivertDriver" Source="vendor\WinDivert64.sys" KeyPath="yes"/>
+        </Component>
+        <Component Id="DiscordProfile" Guid="06885740-8410-4F19-AAFC-DAF299503DC0" Bitness="always64">
+          <File Id="DiscordList" Source="lists\discord.txt" KeyPath="yes"/>
+        </Component>
+        <Component Id="CombinedProfile" Guid="5F7FB6E5-B25B-4F8A-A928-C96D4C46DF45" Bitness="always64">
+          <File Id="BothList" Source="lists\discord-roblox.txt" KeyPath="yes"/>
+        </Component>
+        <Component Id="RobloxProfile" Guid="48B5DE8D-00B9-40C0-BAE2-18217972FF84" Bitness="always64">
+          <File Id="RobloxList" Source="lists\roblox.txt" KeyPath="yes"/>
+        </Component>
+        <Component Id="UserGuide" Guid="736A2E70-133C-4705-A722-C59A19F5D86C" Bitness="always64">
+          <File Id="Guide" Source="Kullanim.txt" KeyPath="yes"/>
+        </Component>
+        <Directory Id="LICENSES" Name="Lisanslar">
+          <Component Id="Attribution" Guid="AA5ADD88-EE7B-411E-BADA-E3E2E03B1443" Bitness="always64">
+            <File Source="licenses\LICENSE-goodbyedpi.txt" KeyPath="yes"/>
+            <File Source="licenses\LICENSE-windivert.txt"/>
+            <File Source="licenses\LICENSE-getline.txt"/>
+            <File Source="licenses\LICENSE-uthash.txt"/>
+            <File Source="licenses\LICENSE-SplitWire-Turkey.txt"/>
+          </Component>
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder"/>
+    <StandardDirectory Id="DesktopFolder"/>
+    <Feature Id="Main" Title="LovellDPI" Level="1" AllowAbsent="no">
+      <ComponentRef Id="Panel"/>
+      <ComponentRef Id="Service"/>
+      <ComponentRef Id="DriverLibrary"/>
+      <ComponentRef Id="DriverImage"/>
+      <ComponentRef Id="DiscordProfile"/>
+      <ComponentRef Id="CombinedProfile"/>
+      <ComponentRef Id="UserGuide"/>
+      <ComponentRef Id="RobloxProfile"/>
+      <ComponentRef Id="Attribution"/>
+    </Feature>
+    <ui:WixUI Id="WixUI_Minimal"/>
+    <WixVariable Id="WixUILicenseRtf" Value="assets\Bilgi.rtf"/>
+    <WixVariable Id="WixUIBannerBmp" Value="assets\Banner.bmp"/>
+    <WixVariable Id="WixUIDialogBmp" Value="assets\Dialog.bmp"/>
+  </Package>
+</Wix>
+
+
+

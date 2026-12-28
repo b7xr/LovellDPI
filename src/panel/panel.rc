@@ -1,0 +1,36 @@
+#pragma code_page(65001)
+#include <windows.h>
+// Paths are relative to src\panel. build.cmd runs rc from this folder.
+1 RT_MANIFEST "panel.manifest"
+10 ICON "../../assets/LovellDPI.ico"
+101 RCDATA "../../build/LovellEngine.exe"
+102 RCDATA "../../lists/discord.txt"
+103 RCDATA "../../lists/discord-roblox.txt"
+104 RCDATA "../../lists/roblox.txt"
+1 VERSIONINFO
+ FILEVERSION 2,7,0,0
+ PRODUCTVERSION 2,7,0,0
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_APP
+BEGIN
+ BLOCK "StringFileInfo"
+ BEGIN
+  BLOCK "041f04b0"
+  BEGIN
+   VALUE "FileDescription", "LovellDPI"
+   VALUE "FileVersion", "2.7.0"
+   VALUE "InternalName", "LovellDPI"
+   VALUE "OriginalFilename", "LovellDPI.exe"
+   VALUE "ProductName", "LovellDPI"
+   VALUE "ProductVersion", "2.7.0"
+  END
+ END
+ BLOCK "VarFileInfo"
+ BEGIN
+  VALUE "Translation", 0x41f, 1200
+ END
+END
+
+
+
+
